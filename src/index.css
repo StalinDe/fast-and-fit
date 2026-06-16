@@ -1,0 +1,311 @@
+/* =========================================
+   1. VARIABLES Y ESTILOS BASE
+========================================= */
+:root {
+    --primary-color: #78C227; 
+    --primary-dark: #63a31f;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --bg-light: #f9f9f9;
+    --border-color: #e0e0e0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+}
+
+main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+/* =========================================
+   2. UTILIDADES Y COMPONENTES GLOBALES
+========================================= */
+.hidden {
+    display: none !important;
+}
+
+.btn-primary { 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    padding: 0.9rem 2rem; 
+    border-radius: 8px; 
+    font-size: 1rem; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover { 
+    background-color: var(--primary-dark); 
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: var(--text-main);
+}
+
+.btn-secondary-outline {
+    background: none;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* =========================================
+   3. NAVEGACIÓN (HEADER)
+========================================= */
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+h1 {
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 1.8rem;
+}
+
+.badge-pro {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 1.5rem;
+    transition: color 0.2s;
+}
+
+nav button:hover {
+    color: var(--primary-color);
+}
+
+.btn-highlight {
+    background-color: var(--primary-color);
+    color: white !important;
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+}
+
+/* =========================================
+   4. PÁGINA DE INICIO (HERO & FEATURES)
+========================================= */
+.hero-banner {
+    position: relative;
+    background-image: url('img/hero-fitness.avif');
+    background-color: #2c3e50;
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    padding: 5rem 3rem;
+    color: white;
+    overflow: hidden;
+    margin-bottom: 4rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero-tagline {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero-content h2 { font-size: 2.5rem; margin: 1rem 0; line-height: 1.2; }
+.hero-content p { font-size: 1.1rem; line-height: 1.6; color: #e0e0e0; margin-bottom: 2rem; }
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.home-subtitle {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+    position: relative;
+}
+
+.home-subtitle::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: var(--primary-color);
+    margin: 0.5rem auto 0 auto;
+    border-radius: 2px;
+}
+
+.features-section, .testimonials-section { margin-bottom: 4rem; }
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover { transform: translateY(-5px); }
+.feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.feature-card h4 { margin: 0 0 0.5rem 0; font-size: 1.25rem; color: var(--text-main); }
+.feature-card p { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+/* Testimonios */
+.testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+.testimonial-card {
+    background-color: #f1f8e9;
+    border-left: 4px solid var(--primary-color);
+    margin: 0;
+    padding: 1.5rem;
+    border-radius: 0 12px 12px 0;
+}
+.testimonial-card p { font-style: italic; color: var(--text-main); margin: 0 0 1rem 0; line-height: 1.5; }
+.testimonial-card cite { font-weight: bold; color: var(--primary-dark); font-size: 0.9rem; display: block; }
+
+@media (max-width: 768px) {
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .ecommerce-layout { grid-template-columns: 1fr; } /* Mejora responsive extra */
+}
+
+/* =========================================
+   5. SECCIÓN DE CATÁLOGO
+========================================= */
+.section-title { text-align: center; font-size: 2.2rem; margin-top: 0; margin-bottom: 0.3rem; color: var(--text-main); }
+.section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 3rem; font-size: 1.1rem; }
+
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; max-width: 900px; margin: 0 auto; }
+
+.product-card {
+    background: #ffffff; border: 1px solid var(--border-color); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
+
+.card-image-wrapper { position: relative; width: 100%; aspect-ratio: 4 / 3; background-color: #fdfdfd; overflow: hidden; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border-color); }
+.catalog-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.product-card:hover .catalog-img { transform: scale(1.06); }
+
+.card-badge { position: absolute; top: 1rem; left: 1rem; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: bold; color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.15); z-index: 2; }
+.card-badge.premium { background-color: #e74c3c; }
+.card-badge.energy { background-color: #f39c12; }
+
+.card-content { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+.card-content h3 { margin: 0 0 0.5rem 0; font-size: 1.3rem; color: var(--text-main); }
+.product-benefits { font-size: 0.8rem; font-weight: bold; color: var(--primary-dark); margin: 0 0 0.8rem 0; background-color: #f1f8e9; padding: 0.3rem 0.6rem; border-radius: 6px; display: inline-block; align-self: flex-start; }
+.product-text { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.5rem 0; flex-grow: 1; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: auto; }
+.card-footer .price { font-size: 1.4rem; font-weight: bold; color: var(--text-main); }
+
+/* =========================================
+   6. SECCIÓN "ARMA TU BARRA" (FORMULARIO SPA)
+========================================= */
+.ecommerce-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: white;
+    padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); align-items: start;
+}
+
+.product-gallery { width: 100%; }
+.image-box { width: 100%; max-width: 450px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
+.image-box img { width: 100%; height: auto; display: block; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+.nutrition-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem; justify-content: center; }
+.badge { background-color: #f1f8e9; color: var(--primary-dark); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+
+.product-title { font-size: 2rem; margin: 0 0 0.5rem 0; }
+.product-price { font-size: 1.4rem; color: var(--primary-color); font-weight: bold; margin: 0 0 1rem 0; }
+.product-description { color: var(--text-muted); line-height: 1.5; margin-bottom: 2rem; }
+
+.form-group { margin-bottom: 1.5rem; }
+.modern-select, .modern-input { width: 100%; padding: 0.8rem; margin-top: 0.5rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 1rem; box-sizing: border-box; background-color: #fafafa; }
+.modern-select:focus, .modern-input:focus { outline: none; border-color: var(--primary-color); background-color: #fff; }
+
+.checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; }
+.checkbox-card, .radio-btn { border: 1px solid var(--border-color); padding: 0.8rem; border-radius: 8px; cursor: pointer; background: #fafafa; transition: border-color 0.2s; }
+.checkbox-card:hover, .radio-btn:hover { border-color: var(--primary-color); }
+
+.radio-group { display: flex; gap: 1rem; margin-top: 0.5rem; }
+.radio-group .radio-btn { flex: 1; text-align: center; }
+.mt-1 { margin-top: 1rem; }
+
+.checkout-box { background-color: #f8f9fa; padding: 1.2rem; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 1.5rem; }
+.price-total { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; margin-bottom: 1rem; }
+.price-total strong { font-size: 1.6rem; color: var(--primary-color); }
